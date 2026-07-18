@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>PitchPulse AI — FIFA World Cup 2026</title>
+<meta name="description" content="AI Orchestrator for FIFA World Cup 2026">
+<link rel="icon" href="assets/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="ambient-bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<div id="splash" class="splash">
+  <div class="splash-inner">
+    <img src="assets/logo.png" alt="" class="splash-logo">
+    <div class="pulse-rings"><span></span><span></span><span></span></div>
+    <h1>PitchPulse<span class="acc">AI</span></h1>
+    <p>FIFA World Cup 2026 Intelligence Hub</p>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<nav id="topnav" class="topnav hide">
+  <div class="nav-l">
+    <img src="assets/logo.png" class="nav-logo" alt="">
+    <span class="brand">PitchPulse<span class="acc">AI</span></span>
+    <span class="nav-sep"></span>
+    <span class="nav-event">FIFA World Cup 2026</span>
+  </div>
+  <div class="nav-c">
+    <button class="tab active" data-v="dashboard"><i class="fas fa-chart-line"></i> Dashboard</button>
+    <button class="tab" data-v="venues"><i class="fas fa-building"></i> Venues</button>
+    <button class="tab" data-v="crowds"><i class="fas fa-users"></i> Crowds</button>
+    <button class="tab" data-v="transit"><i class="fas fa-train-subway"></i> Transit</button>
+    <button class="tab" data-v="sustain"><i class="fas fa-leaf"></i> Sustainability</button>
+  </div>
+  <div class="nav-r">
+    <div class="persona-sw">
+      <button class="pbtn on" data-p="fan"><i class="fas fa-futbol"></i> Fan</button>
+      <button class="pbtn" data-p="org"><i class="fas fa-clipboard-list"></i> Organizer</button>
+      <button class="pbtn" data-p="vol"><i class="fas fa-hand-holding-heart"></i> Volunteer</button>
+    </div>
+    <div class="live-ind"><span class="ldot"></span>LIVE</div>
+    <button class="ibtn" id="langBtn"><i class="fas fa-globe"></i></button>
+    <button class="ibtn" id="bellBtn"><i class="fas fa-bell"></i><span class="badge">3</span></button>
+  </div>
+</nav>
+
+<div class="lang-dd hide" id="langDD">
+  <button class="lo on" data-l="en">🇺🇸 English</button>
+  <button class="lo" data-l="es">🇲🇽 Español</button>
+  <button class="lo" data-l="fr">🇨🇦 Français</button>
+  <button class="lo" data-l="pt">🇧🇷 Português</button>
+  <button class="lo" data-l="de">🇩🇪 Deutsch</button>
+  <button class="lo" data-l="ar">🇸🇦 العربية</button>
+  <button class="lo" data-l="ja">🇯🇵 日本語</button>
+</div>
+
+<div class="notif-panel hide" id="notifPanel">
+  <div class="np-head"><h3><i class="fas fa-bell"></i> Alerts</h3><button id="notifClear">Clear</button></div>
+  <div id="notifList"></div>
+</div>
+
+<main id="app" class="app hide">
+<!-- DASHBOARD -->
+<section id="v-dashboard" class="view on">
+  <div class="hero-bar">
+    <div class="hero-l">
+      <h1 id="heroTitle">Good Evening, Fan!</h1>
+      <p id="heroSub">Matchday 18 · MetLife Stadium, East Rutherford NJ</p>
+      <div class="match-box">
+        <div class="mt"><span class="flag">🇧🇷</span> Brazil</div>
+        <div class="ms"><span>2</span><span class="sep">—</span><span>1</span></div>
+        <div class="mt"><span class="flag">🇫🇷</span> France</div>
+        <div class="mtime"><span class="ldot"></span> 67' — 2nd Half</div>
+      </div>
+    </div>
+    <div class="hero-r">
+      <div class="weather"><i class="fas fa-cloud-sun wi"></i><div><b>82°F</b><span>Partly Cloudy</span><small>Humidity 64% · UV Moderate</small></div></div>
+    </div>
+  </div>
+  <div class="metrics" id="metrics"></div>
+  <div class="dash-grid">
+    <div class="col-main">
+      <div class="panel gp" id="pHeatmap">
+        <div class="ph"><h2><i class="fas fa-fire"></i> Crowd Density</h2></div>
+        <canvas id="heatCanvas" width="700" height="400"></canvas>
+        <div class="hleg"><span><i class="dot lo"></i>Low</span><span><i class="dot md"></i>Med</span><span><i class="dot hi"></i>High</span><span><i class="dot cr"></i>Critical</span></div>
+      </div>
+      <div class="panel gp">
+        <div class="ph"><h2><i class="fas fa-wave-square"></i> Crowd Flow</h2></div>
+        <canvas id="flowChart" height="180"></canvas>
+      </div>
+    </div>
+    <div class="col-side">
+      <div class="panel gp">
+        <div class="ph"><h2><i class="fas fa-satellite-dish"></i> Live Feed</h2><span class="fs"><span class="ldot"></span>Streaming</span></div>
+        <div class="feed" id="liveFeed"></div>
+      </div>
+      <div class="panel gp">
+        <div class="ph"><h2><i class="fas fa-bolt"></i> Quick Actions</h2></div>
+        <div class="qa-grid">
+          <button class="qa" id="qaNav"><i class="fas fa-route"></i><span>Navigate</span></button>
+          <button class="qa" id="qaFood"><i class="fas fa-utensils"></i><span>Food</span></button>
+          <button class="qa" id="qaBus"><i class="fas fa-bus"></i><span>Transit</span></button>
+          <button class="qa" id="qaMed"><i class="fas fa-kit-medical"></i><span>Medical</span></button>
+          <button class="qa" id="qaLost"><i class="fas fa-magnifying-glass"></i><span>Lost&Found</span></button>
+          <button class="qa" id="qaLang"><i class="fas fa-language"></i><span>Translate</span></button>
+        </div>
+      </div>
+      <div class="panel gp">
+        <div class="ph"><h2><i class="fas fa-map-location-dot"></i> Zones</h2></div>
+        <div id="zoneList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VENUES -->
+<section id="v-venues" class="view">
+  <div class="sec-head"><h1><i class="fas fa-building"></i> Host Venues</h1><p>16 stadiums across 3 nations</p>
+    <div class="filters"><button class="fb on" data-c="all">All</button><button class="fb" data-c="us">🇺🇸 US</button><button class="fb" data-c="mx">🇲🇽 MX</button><button class="fb" data-c="ca">🇨🇦 CA</button></div>
+  </div>
+  <div class="venues-g" id="venuesGrid"></div>
+</section>
+
+<!-- CROWDS -->
+<section id="v-crowds" class="view">
+  <div class="sec-head"><h1><i class="fas fa-users"></i> Crowd Intelligence</h1><p>Density analytics & predictive modeling</p></div>
+  <div class="crowds-lay">
+    <div class="crowds-m"><div class="panel gp"><div class="ph"><h2><i class="fas fa-chart-area"></i> Density — MetLife</h2></div><canvas id="densityChart" height="280"></canvas></div><div id="crowdZones" class="cz-grid"></div></div>
+    <div class="crowds-s">
+      <div class="panel gp"><div class="ph"><h2><i class="fas fa-triangle-exclamation"></i> Choke Points</h2></div><div id="chokeList"></div></div>
+      <div class="panel gp"><div class="ph"><h2><i class="fas fa-brain"></i> AI Predictions</h2></div><div id="predList"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSIT -->
+<section id="v-transit" class="view">
+  <div class="sec-head"><h1><i class="fas fa-train-subway"></i> Transit Intelligence</h1><p>Real-time transport tracking</p></div>
+  <div id="transitCards" class="tr-cards"></div>
+  <div class="panel gp"><div class="ph"><h2><i class="fas fa-timeline"></i> Departures</h2></div><div id="transitTL" class="tr-tl"></div></div>
+</section>
+
+<!-- SUSTAINABILITY -->
+<section id="v-sustain" class="view">
+  <div class="sec-head"><h1><i class="fas fa-leaf"></i> Sustainability</h1><p>Environmental impact & resource optimization</p></div>
+  <div id="sustainMetrics" class="sus-met"></div>
+  <div class="sus-grid">
+    <div class="panel gp"><div class="ph"><h2><i class="fas fa-bolt"></i> Energy</h2></div><canvas id="energyChart" height="240"></canvas></div>
+    <div class="panel gp"><div class="ph"><h2><i class="fas fa-recycle"></i> Waste</h2></div><canvas id="wasteChart" height="240"></canvas></div>
+  </div>
+</section>
+</main>
+
+<!-- CHAT -->
+<div class="chat-fab" id="chatFab"><i class="fas fa-robot"></i><span class="badge">1</span></div>
+<div class="chat-box hide" id="chatBox">
+  <div class="cb-head"><img src="assets/logo.png" class="cb-av" alt=""><div><b>PitchPulse AI</b><small><span class="ldot"></span>Online</small></div><button id="chatClose"><i class="fas fa-xmark"></i></button></div>
+  <div class="cb-msgs" id="chatMsgs"></div>
+  <div class="cb-chips" id="chatChips">
+    <button data-q="Find shortest route to my seat">🗺️ Navigate</button>
+    <button data-q="What's the shortest concession line?">🍔 Food line</button>
+    <button data-q="Next train departure?">🚆 Next train</button>
+    <button data-q="Translate: Where is Gate B?">🌐 Translate</button>
+  </div>
+  <div class="cb-input"><input id="chatIn" placeholder="Ask PitchPulse AI..." autocomplete="off"><button id="chatSend"><i class="fas fa-paper-plane"></i></button></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
